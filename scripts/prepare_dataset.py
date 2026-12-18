@@ -3,7 +3,7 @@ import random
 from collections import Counter
 from pathlib import Path
 
-DATA_DIR = Path(__file__).resolve().parent / "data"
+DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 DATASETS = ("wikilarge", "3lf", "informal_standard_english")
 
 
@@ -23,7 +23,7 @@ def main():
         validation_size = round(len(rows) * 0.05)
         eligible = [index for index, key in enumerate(keys[name]) if counts[key] == 1]
         validation = set(rng.sample(eligible, validation_size))
-        destination = DATA_DIR / "splits" / name
+        destination = DATA_DIR / "final" / name
         destination.mkdir(parents=True, exist_ok=True)
         with (
             (destination / "train.jsonl").open("w", encoding="utf-8") as train,

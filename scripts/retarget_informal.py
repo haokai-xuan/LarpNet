@@ -2,7 +2,7 @@ import random
 
 from simplify_gutenberg import DATA_DIR, generate_pairs, read_rows
 
-SOURCE_DIR = DATA_DIR / "splits" / "informal_standard_english"
+SOURCE_DIR = DATA_DIR / "final" / "informal_standard_english"
 SIZES = {"train": 9500, "validation": 500}
 
 # Paste your prompt here. Keep {input} where the informal text should appear.

@@ -3,8 +3,8 @@ from pathlib import Path
 
 import sentencepiece as spm
 
-ROOT = Path(__file__).resolve().parent
-SPLITS_DIR = ROOT / "data" / "splits"
+ROOT = Path(__file__).resolve().parents[1]
+SPLITS_DIR = ROOT / "data" / "final"
 MODEL_PREFIX = ROOT / "tokenizer" / "larpnet"
 
 

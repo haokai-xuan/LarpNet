@@ -9,7 +9,7 @@ from pathlib import Path
 
 from tqdm import tqdm
 
-DATA_DIR = Path(__file__).resolve().parent / "data"
+DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 MODEL = "Qwen/Qwen3-4B-Instruct-2507"
 SPLITS = ("train", "validation")
 PROMPT = """Rewrite the following text in natural, everyday modern English.
@@ -46,7 +46,7 @@ def parse_args(description, dataset):
     parser.add_argument("--limit", type=int, help="Maximum number of new pairs to generate")
     parser.add_argument("--batch-size", type=int, default=8)
     parser.add_argument("--model", default=MODEL)
-    parser.add_argument("--output-dir", type=Path, default=DATA_DIR / "splits" / dataset)
+    parser.add_argument("--output-dir", type=Path, default=DATA_DIR / "final" / dataset)
     parser.add_argument("--split", choices=SPLITS, help="Generate pairs for only this split")
     args = parser.parse_args()
     if args.batch_size < 1 or (args.limit is not None and args.limit < 1):
@@ -146,7 +146,7 @@ def main():
     generate_pairs(
         "Generate everyday English for Gutenberg targets.",
         "gutenberg",
-        lambda splits: read_rows(DATA_DIR / "gutenberg_targets.jsonl"),
+        lambda splits: read_rows(DATA_DIR / "processed" / "gutenberg_targets.jsonl"),
         PROMPT, source="target", destination="input",
     )
 

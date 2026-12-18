@@ -8,7 +8,7 @@ from pathlib import Path
 
 from books import BOOKS, QUOTAS
 
-DATA_DIR = Path(__file__).resolve().parent / "data"
+DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 BOUNDARY = re.compile(r"(?im)^\*{3}\s*(START|END) OF (?:THE|THIS) PROJECT GUTENBERG[^\n]*$")
 SENTENCE_BREAK = re.compile(r"""([.!?]+[”’"']?)(?:\s+|$)(?=[“"‘']?[A-Z]|$)""")
 ABBREVIATION = re.compile(r"(?i)\b(?:Mr|Mrs|Ms|Dr|St|Prof|Rev|Etc|[A-Z])\.$")
@@ -63,7 +63,7 @@ def draw(pools, count, rng):
 
 def main():
     parser = argparse.ArgumentParser(description="Sample literary targets from Gutenberg.")
-    parser.add_argument("--output", type=Path, default=DATA_DIR / "gutenberg_targets.jsonl")
+    parser.add_argument("--output", type=Path, default=DATA_DIR / "processed" / "gutenberg_targets.jsonl")
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--limit-per-style", type=int, default=None)
     args = parser.parse_args()

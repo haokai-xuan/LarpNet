@@ -4,7 +4,7 @@ from tempfile import NamedTemporaryFile
 
 from datasets import load_dataset
 
-OUTPUT_DIR = Path(__file__).resolve().parent / "data" / "raw"
+OUTPUT_DIR = Path(__file__).resolve().parents[1] / "data" / "raw"
 DATASETS = (
     ("stellahj/3lf", "3lf", "informal", "formal"),
     (

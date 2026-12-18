@@ -1,0 +1,23 @@
+# Data Tokens
+MAX_SRC_LEN = 96
+MAX_TGT_LEN = 96
+
+# Tokenizer
+VOCAB_SIZE = 8000
+PAD_ID = 0
+UNK_ID = 1
+BOS_ID = 2
+EOS_ID = 3
+
+# Architecture
+EMBED_DIM = 256
+HIDDEN_DIM = 512
+NUM_LAYERS = 1
+
+# Training
+BATCH_SIZE = 32
+LEARNING_RATE = 1e-3
+NUM_EPOCHS = 30
+DROPOUT = 0.2
+PATIENCE = 5
+SEED = 42

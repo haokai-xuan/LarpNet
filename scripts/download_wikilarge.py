@@ -2,7 +2,7 @@ from datasets import load_dataset
 from pathlib import Path
 import json
 
-OUTPUT_DIR = Path("data/raw/wikilarge")
+OUTPUT_DIR = Path(__file__).resolve().parents[1] / "data" / "raw" / "wikilarge"
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 dataset = load_dataset("eilamc14/wikilarge-clean")

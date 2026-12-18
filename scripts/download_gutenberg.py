@@ -6,7 +6,7 @@ from pathlib import Path
 from books import BOOKS
 
 MIRROR = "https://mirror.fi.ossplanet.net/gutenberg"
-OUTPUT_DIR = Path("data/raw/gutenberg")
+OUTPUT_DIR = Path(__file__).resolve().parents[1] / "data" / "raw" / "gutenberg"
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 
